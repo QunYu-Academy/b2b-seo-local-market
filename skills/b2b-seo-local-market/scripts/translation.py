@@ -172,7 +172,11 @@ def inspect(root: Path, source: Row, work: Row, limit: int) -> Row:
     ready = (counts["checked"] + counts["hold"] == len(items)
              and any(r["kind"] == "page" and r["status"] == "checked" for r in report)
              and any(r["kind"] == "shared" and r["status"] == "checked" for r in report))
+    coverage = {kind: dict(Counter(str(r["status"]) for r in report if r["kind"] == kind))
+                for kind in ("page", "shared")}
     return {"schema": "b2b-translation/1", "project": project, "counts": dict(counts),
+            "coverage": coverage, "complete": ready and counts["hold"] == 0,
+            "held_ids": [r["id"] for r in report if r["status"] == "hold"],
             "inventory_sha256": signature(source), "items": report, "batch": batch, "ready": ready,
             "missing_kinds": [k for k in ("page", "shared")
                               if not any(r["kind"] == k and r["status"] == "checked" for r in report)],
@@ -196,7 +200,8 @@ def main() -> int:
         if args.out:
             with safe(root, args.out).open("x", encoding="utf-8") as stream:
                 stream.write(output + "\n")
-            print(json.dumps(result["counts"], ensure_ascii=False), "ready", result["ready"],
+            print(json.dumps(result["coverage"], ensure_ascii=False), "可核范围就绪", result["ready"],
+                  "清单全部核过", result["complete"], "暂缓", result["held_ids"],
                   "待核类型", result["missing_kinds"])
         else:
             print(output)

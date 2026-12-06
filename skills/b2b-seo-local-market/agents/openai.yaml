@@ -1,4 +1,4 @@
 interface:
   display_name: "小语种市场与建站规划"
   short_description: "先翻译全部有效页面，再用当地词库融合架构、增量重构并做 SEO"
-  default_prompt: "用 $b2b-seo-local-market 带我从已完成的英文站开始，核对独立项目与四个目录，先全站翻译并验收预览 A，再独立研究当地需求 B，确认融合工作台 C、重构范围和 SEO 选择。"
+  default_prompt: "用 $b2b-seo-local-market 看看我做到哪一步。先辨认当前项目，按实际文件、预览和工作台接着做，告诉我下一步要看哪一项结果。"

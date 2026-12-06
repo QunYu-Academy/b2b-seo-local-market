@@ -1,10 +1,12 @@
 # 外贸 B2B 小语种市场与建站规划 Skill
 
-群鱼学院 · `v1.1.0` · `$b2b-seo-local-market`
+群鱼学院 · `v1.2.0` · `$b2b-seo-local-market`
 
 先做完英文站，再为目标市场单独建站。以德国站为例，英文站能说明你能供哪些机型，德国买家怎么搜、哪些需求值得单独建页，要从德国原表和当地同行页面中找答案。
 
 **已经上过英文站课程的学员，只需要多记一个入口。** 用这个 Skill 接手英文站交接、独立项目、整站翻译与资料核对。建站规划和页面优化继续使用原来的[网站架构 0.12.0](https://github.com/QunYu-Academy/b2b-seo-site-architecture/tree/v0.12.0)和 [On-page 2.15.0](https://github.com/QunYu-Academy/b2b-seo-onpage/tree/v2.15.0)。
+
+在当前项目发「用 $b2b-seo-local-market 看看我做到哪一步，读已有进度后接着做」。英文交接后，依次建独立项目和四个空目录、验收整站翻译、收当地四类表、分两轮定架构、改结构、逐页做 SEO、验收询盘。已有进度时只补缺项。
 
 ## 安装到 Codex
 
@@ -12,11 +14,11 @@
 
 ```text
 请用 $skill-installer 安装群鱼学院的小语种市场与建站规划 Skill。
-https://github.com/QunYu-Academy/b2b-seo-local-market/tree/v1.1.0/skills/b2b-seo-local-market
-请核对版本是 1.1.0。已有同名 Skill 时先对比版本，保留本机定制。此次只安装。
+https://github.com/QunYu-Academy/b2b-seo-local-market/tree/v1.2.0/skills/b2b-seo-local-market
+请核对版本是 1.2.0。已有同名 Skill 时先对比版本，保留本机定制。此次只安装。
 ```
 
-也可下载[独立安装 ZIP](https://github.com/QunYu-Academy/b2b-seo-local-market/releases/download/v1.1.0/b2b-seo-local-market-1.1.0.zip)和 [SHA-256 校验文件](https://github.com/QunYu-Academy/b2b-seo-local-market/releases/download/v1.1.0/b2b-seo-local-market-1.1.0.zip.sha256)。解压后把整个 `b2b-seo-local-market` 文件夹放进 `~/.codex/skills/`，自定义了 `CODEX_HOME` 时放到它的 `skills/` 下。重新打开项目后调用。检查脚本使用 Python 3.11 或更新版本，读取 XLSX 需要 openpyxl，也可保留原表并另存成 CSV。
+也可下载[独立安装 ZIP](https://github.com/QunYu-Academy/b2b-seo-local-market/releases/download/v1.2.0/b2b-seo-local-market-1.2.0.zip)和 [SHA-256 校验文件](https://github.com/QunYu-Academy/b2b-seo-local-market/releases/download/v1.2.0/b2b-seo-local-market-1.2.0.zip.sha256)。解压后把整个 `b2b-seo-local-market` 文件夹放进 `~/.codex/skills/`，自定义了 `CODEX_HOME` 时放到它的 `skills/` 下。重新打开项目后调用。检查脚本使用 Python 3.11 或更新版本，读取 XLSX 需要 openpyxl，也可保留原表并另存成 CSV。
 
 ## 第一步　在英文站项目完成交接
 
@@ -69,7 +71,7 @@ https://github.com/QunYu-Academy/b2b-seo-local-market/tree/v1.1.0/skills/b2b-seo
 再用同一个 Skill 按英文页号、已译记录 A 和需求 B 做全量对照。列主词、模块、可比网址与原页去向，给我一份工作台 C。
 ```
 
-在工作台分别选择「要建」和「做 SEO」。选好后确认采用版，建站和 On-page 都从同一版接续。[交接与逐页取舍](skills/b2b-seo-local-market/references/handoff.md)
+在工作台分别选择「要建」和「安排优化」。选好后确认采用版，建站和 On-page 都从同一版接续。[交接与逐页取舍](skills/b2b-seo-local-market/references/handoff.md)
 
 ## 第六步　按差异改完结构，再做页面 SEO
 
