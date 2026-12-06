@@ -1,10 +1,10 @@
 # 外贸 B2B 小语种市场与建站规划 Skill
 
-群鱼学院 · `v1.0.0` · `$b2b-seo-local-market`
+群鱼学院 · `v1.1.0` · `$b2b-seo-local-market`
 
 先做完英文站，再为目标市场单独建站。以德国站为例，英文站能说明你能供哪些机型，德国买家怎么搜、哪些需求值得单独建页，要从德国原表和当地同行页面中找答案。
 
-**已经上过英文站课程的学员，只需要多记一个入口。** 用这个 Skill 接手英文站交接、独立项目和资料核对。建站规划和页面优化继续使用原来的[网站架构 0.11.0](https://github.com/QunYu-Academy/b2b-seo-site-architecture/tree/v0.11.0)和 [On-page 2.14.0](https://github.com/QunYu-Academy/b2b-seo-onpage/tree/v2.14.0)。
+**已经上过英文站课程的学员，只需要多记一个入口。** 用这个 Skill 接手英文站交接、独立项目、整站翻译与资料核对。建站规划和页面优化继续使用原来的[网站架构 0.12.0](https://github.com/QunYu-Academy/b2b-seo-site-architecture/tree/v0.12.0)和 [On-page 2.15.0](https://github.com/QunYu-Academy/b2b-seo-onpage/tree/v2.15.0)。
 
 ## 安装到 Codex
 
@@ -12,11 +12,11 @@
 
 ```text
 请用 $skill-installer 安装群鱼学院的小语种市场与建站规划 Skill。
-https://github.com/QunYu-Academy/b2b-seo-local-market/tree/v1.0.0/skills/b2b-seo-local-market
-请核对版本是 1.0.0。已有同名 Skill 时先对比版本，保留本机定制。此次只安装。
+https://github.com/QunYu-Academy/b2b-seo-local-market/tree/v1.1.0/skills/b2b-seo-local-market
+请核对版本是 1.1.0。已有同名 Skill 时先对比版本，保留本机定制。此次只安装。
 ```
 
-也可下载[独立安装 ZIP](https://github.com/QunYu-Academy/b2b-seo-local-market/releases/download/v1.0.0/b2b-seo-local-market-1.0.0.zip)和 [SHA-256 校验文件](https://github.com/QunYu-Academy/b2b-seo-local-market/releases/download/v1.0.0/b2b-seo-local-market-1.0.0.zip.sha256)。解压后把整个 `b2b-seo-local-market` 文件夹放进 `~/.codex/skills/`，自定义了 `CODEX_HOME` 时放到它的 `skills/` 下。重新打开项目后调用。检查脚本使用 Python 3.11 或更新版本，读取 XLSX 需要 openpyxl，也可保留原表并另存成 CSV。
+也可下载[独立安装 ZIP](https://github.com/QunYu-Academy/b2b-seo-local-market/releases/download/v1.1.0/b2b-seo-local-market-1.1.0.zip)和 [SHA-256 校验文件](https://github.com/QunYu-Academy/b2b-seo-local-market/releases/download/v1.1.0/b2b-seo-local-market-1.1.0.zip.sha256)。解压后把整个 `b2b-seo-local-market` 文件夹放进 `~/.codex/skills/`，自定义了 `CODEX_HOME` 时放到它的 `skills/` 下。重新打开项目后调用。检查脚本使用 Python 3.11 或更新版本，读取 XLSX 需要 openpyxl，也可保留原表并另存成 CSV。
 
 ## 第一步　在英文站项目完成交接
 
@@ -24,7 +24,7 @@ https://github.com/QunYu-Academy/b2b-seo-local-market/tree/v1.0.0/skills/b2b-seo
 
 ```text
 用 $b2b-seo-local-market 帮我检查英文站，准备做德国德语站。
-请核对产品、代表页和询盘路径，生成英文站交接清单.md，列出允许复用的材料和清单完整路径。
+请盘点全部有效页面、公共内容、资料与询盘路径，生成英文站交接清单.md，列出允许复用的材料和清单完整路径。
 缺什么就告诉我该回到哪一步。保留英文站原表和页面。
 ```
 
@@ -36,10 +36,20 @@ https://github.com/QunYu-Academy/b2b-seo-local-market/tree/v1.0.0/skills/b2b-seo
 用 $b2b-seo-local-market 核对当前项目是德国站。英文交接清单在【粘贴上一步给出的完整路径】。
 我们向德国设备经销商销售小型挖掘机，目标是收到带型号和数量的询价，页面使用德语。
 请在当前项目的「网站架构资料」下建好四个资料夹，把用途和实际路径写进 AGENTS.md。
-列出四条路径，先带我查本地种子词和同行，再告诉我该从德国库导出哪些表。
+列出四条路径，先核对英文站只读来源和隔离的目标预览。暂时保留空目录。
 ```
 
-## 第三步　在德国站项目放入四类德国资料
+## 第三步　在独立预览里用 Codex 翻译完整网站 A
+
+```text
+沿用英文站的可复用模板、型号和真实资料。先定德语术语，试译类目、型号和询价路径，
+再分批做完全部有效页面、菜单、表单、提示、页脚和基础元数据。保留人工修改。
+交可打开且可编辑的德语预览、英文页号与目标记录对照、回读结果和待核项。英文站只读，不发布。
+```
+
+[整站翻译与中断后接续](skills/b2b-seo-local-market/references/translation.md)。样板通过后继续全站。完成翻译核对后，开始独立研究德国买家的搜索和同行。
+
+## 第四步　在德国站项目放入四类德国资料
 
 | 位置 | 要放什么 |
 | --- | --- |
@@ -50,14 +60,19 @@ https://github.com/QunYu-Academy/b2b-seo-local-market/tree/v1.0.0/skills/b2b-seo
 
 保存原始文件，记录导出日期和筛选范围。公司介绍与产品目录放在「网站架构资料」总目录。英文原表留在英文项目。旧项目沿用已经登记的实际位置。[导出方法与缺表处理](skills/b2b-seo-local-market/references/collection.md)
 
-## 第四步　核对数据，确认一份工作台
+## 第五步　同一个网站架构 Skill 连用两次
 
 ```text
 用 $b2b-seo-local-market 打开原表，按种子查覆盖，按同行逐家查 03 和 04。
 区分缺表、有证据的零结果和待核项。先列出要补的文件，再用已有证据规划德国站。
-对照英文站交接清单，标出各页保留、调整或暂缓的原因。交付一份工作台供我确认。
+用 $b2b-seo-site-architecture 保留已有当地词库和词号，按买家任务独立生成 B，先不要套用已译目录。
+再用同一个 Skill 按英文页号、已译记录 A 和需求 B 做全量对照。列主词、模块、可比网址与原页去向，给我一份工作台 C。
 ```
 
 在工作台分别选择「要建」和「做 SEO」。选好后确认采用版，建站和 On-page 都从同一版接续。[交接与逐页取舍](skills/b2b-seo-local-market/references/handoff.md)
 
-WordPress 建站另需已安装的 Builder 和 Setup 单语扩展。先在目标站用原生德语做好分类、型号和询盘样板，回读前台文字、按钮和收件情况。安装本 Skill 不会创建网站、部署或发信。
+## 第六步　按差异改完结构，再做页面 SEO
+
+让 Builder 沿用 A 记录按 C 改结构。先核网址、菜单、面包屑和真实可编辑页面。让 `$b2b-seo-onpage` 仅优化勾选页。逐页复用主词与模块，拿 01 查表达、02 选同行、03 查同一排名页有哪些词，04 核页面覆盖。再以本厂资料审稿，验收标题、选型信息、内链和询盘。已译型号页可以只勾 SEO。
+
+WordPress 实施另需配套的 Builder 和单语扩展。安装本 Skill 不会创建网站、部署或发信。
