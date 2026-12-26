@@ -26,7 +26,7 @@
 
 在架构工作台现有来源、证据、页面理由和逐词决策中落实。必要时附以稳定页号关联的对照表，不建第二份选页入口。每项可核页号、父页、页型、目标语名称及中文解释、目标 URL、英文来源、A 中目标记录、主词与辅助词、模块、企业证据、取舍、建页选择和 SEO 选择。每组意图只有一个主要承接页。既有目标站改址才评估同站重定向，不能把英文访问者一律导向新站。缺乏可用目标语页面依据时保留草案。
 
-示例中销售小挖的厂商，把 `Minibagger mieten` 标为租赁意图。`Betriebsgewicht` 与 `Transportgewicht` 分列，用本厂型号文件核对。`1,7 t` 可先做筛选，确有独立选型需求、货品与内容时再单独建页。可查 [Wacker Neuson 的参数页](https://www.wackerneuson.de/produkte/bagger/minibagger-bis-6t/et18/technische-daten/tab) 和 [Zeppelin Rental 的租赁类目](https://www.zeppelin-rental.de/miete/baumaschinen/bagger/minibagger) 了解表达。同行的产品、参数和服务归同行所有。
+示例中销售迷你挖掘机的厂商，把 `Minibagger mieten` 标为租赁意图。`Betriebsgewicht` 与 `Transportgewicht` 分列，用本厂型号文件核对。`1,7 t` 可先做筛选，确有独立选型需求、货品与内容时再单独建页。可查 [Wacker Neuson 的参数页](https://www.wackerneuson.de/produkte/bagger/minibagger-bis-6t/et18/technische-daten/tab) 和 [Zeppelin Rental 的租赁类目](https://www.zeppelin-rental.de/miete/baumaschinen/bagger/minibagger) 了解表达。同行的产品、参数和服务归同行所有。
 
 ## 英文架构如何进入德语站
 

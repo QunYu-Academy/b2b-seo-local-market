@@ -19,14 +19,14 @@ TITLE = "### 网站架构资料数据"
 STATE = ".b2b-market.json"
 MARKER = "### 独立目标站市场"
 FIELDS = {
-    "word": "keyword|keywords|query|suchbegriff|关键词|关键字|搜索词|motclé|palabraclave",
-    "site": "domain|domainname|website|websiteurl|competitor|url|site|网址|官网|官网网址|域名|官网域名|网站|网站网址|同行网址|网站域名|同行域名|网址范围",
-    "url": "url|rankingurl|landingpage|landingpageurl|pageurl|page|toppage|seite|目标网址|排名网址|页面url|页面网址|排名url|落地页|排名页面url|网址",
-    "rank": "position|organicposition|rank|ranking|currentposition|当前排名|排名|自然排名|位置|排名位置",
-    "count": "keywords|organickeywords|rankingkeywords|numberofkeywords|排名关键词数量|排名关键词数|关键词数量|关键词数|排名词数|自然关键词|关键词|关键词总数",
-    "traffic": "traffic|organictraffic|estimatedtraffic|估算自然流量|自然搜索流量|流量|自然流量|流量估算",
-    "market": "country|countrycode|database|market|land|国家|国家库|国家地区|市场|数据库",
-    "language": "language|pagelanguage|sprache|语言|页面语言",
+    "word": "keyword|keywords|query|suchbegriff|suchanfrage|suchwort|motcle|palavrachave|关键词|关键字|搜索词|motclé|palabraclave",
+    "site": "domain|domainname|website|webseite|dominio|domaine|websiteurl|homepage|companywebsite|competitor|url|site|网址|官网|官网网址|域名|官网域名|网站|网站网址|同行网址|网站域名|同行域名|网址范围",
+    "url": "url|rankingurl|landingpage|landingpageurl|pageurl|page|toppage|seite|zielurl|topurl|currenturl|目标网址|排名网址|页面url|页面网址|排名url|落地页|排名页面url|网址",
+    "rank": "position|organischeposition|positionaktuell|organicposition|currentorganicposition|rank|ranking|currentposition|当前排名|排名|自然排名|位置|排名位置",
+    "count": "keywords|organickeywords|currentorganickeywords|currentkeywords|organischekeywords|topkeywordsanzahl|rankingkeywords|numberofkeywords|排名关键词数量|排名关键词数|关键词数量|关键词数|排名词数|关键词总计|自然关键词|关键词|关键词总数",
+    "traffic": "traffic|organischertraffic|trafficaktuell|currenttraffic|currentorganictraffic|organictraffic|estimatedtraffic|估算自然流量|自然搜索流量|流量|自然流量|流量估算",
+    "market": "database|datenbank|countrydatabase|targetmarket|market|国家库|数据库|目标市场|市场|countrycode|country|land|国家|国家地区",
+    "language": "主语言|pagelanguage|页面语言|language|sprache|langue|idioma|语言",
 }
 COUNTRIES = {"德国": "de", "deutschland": "de", "germany": "de", "usa": "us", "美国": "us", "united states": "us",
              "france": "fr", "法国": "fr", "墨西哥": "mx", "mexico": "mx", "spain": "es", "西班牙": "es"}
@@ -147,6 +147,7 @@ def initialize(args: argparse.Namespace, root: Path) -> None:
     print(f"{meta['market']} · {meta['language']} · {args.buyer}　已登记目录，原表另行核对")
     for role in ROLES:
         print(root / load(root)[role])
+    print("第 2 步 · 目录可暂时留空。若尚未译好，先在独立预览站完成整站翻译。已译好就核对现有成果。")
 
 
 def tables(path: Path) -> Iterator[tuple[str, Iterable[list[str]]]]:
@@ -190,13 +191,24 @@ def domain(value: str, full: bool) -> str:
 
 def scan(rows: Iterable[list[str]], role: int, meta: dict[str, str]) -> tuple[int, set[str], list[str], set[str]]:
     stream = iter(rows)
-    header = next((row for row in stream if any(row)), [])
+    header = next((row for row in stream if any(x.strip() for x in row)), [])
     names = [re.sub(r"[\s._\-()/]+", "", x.strip().lower()) for x in header]
-    fields = {k: next((i for i, s in enumerate(names) if s in options.split("|")), -1) for k, options in FIELDS.items()}
+    fields = {k: next((names.index(alias) for alias in options.split("|") if alias in names), -1)
+              for k, options in FIELDS.items()}
     needed = (("word",), ("site",), ("word", "rank", "url"), ("url", "count"))[role]
-    ensure(all(fields[k] >= 0 for k in needed), "表头不符，需 " + " / ".join(needed))
+    labels = {"word": "关键词", "site": "同行域名", "url": "完整网址", "rank": "自然排名", "count": "整页词数"}
+    missing = [labels[k] for k in needed if fields[k] < 0]
+    ensure(not missing, "缺列 " + "、".join(missing))
+    ensure(role != 0 or (fields["rank"] < 0 and not (fields["url"] >= 0 and fields["traffic"] >= 0)),
+           "疑似同行报告，先核对是否为种子词拓词表")
     ensure(role != 3 or fields["rank"] < 0, "疑似逐词排名表，请核对整页报告")
-    count, bad, mismatched, unknown = 0, 0, 0, False
+    if role in (2, 3) and "currenturl" in names:
+        fields["url"] = names.index("currenturl")
+    if role == 1:
+        # A competitor's home country can differ from its sales market.
+        if fields["market"] >= 0 and names[fields["market"]] in {"country", "countrycode", "land", "国家", "国家地区"}:
+            fields["market"] = -1
+    count, bad, mismatched, unknown, no_traffic = 0, 0, 0, False, 0
     peers: set[str] = set()
     warnings: list[str] = []
     pending: set[str] = set()
@@ -207,11 +219,11 @@ def scan(rows: Iterable[list[str]], role: int, meta: dict[str, str]) -> tuple[in
         market = values["market"].lower()
         lang = values["language"].lower().replace("_", "-")
         market = COUNTRIES.get(market, market)
-        lang = LANGUAGES.get(lang, lang).split("-")[0]
-        if ((market and market != meta["market"].lower()) or (lang and lang != meta["language"].split("-")[0])):
+        lang = LANGUAGES.get(lang, lang)
+        if ((market and market != meta["market"].lower()) or (lang and not compatible(lang, meta["language"]))):
             mismatched += 1
             continue
-        unknown |= not market or not lang
+        unknown |= (not market and role != 1) or not lang
         host = domain(values["site"] if role == 1 else values["url"], role > 1)
         if (not all(values[k] for k in needed) or (role > 0 and not host)
                 or (role == 2 and not re.fullmatch(r"[1-9]\d*(?:\.0+)?", values["rank"]))
@@ -220,20 +232,41 @@ def scan(rows: Iterable[list[str]], role: int, meta: dict[str, str]) -> tuple[in
             continue
         if role:
             peers.add(host)
-            if not market or not lang or (role == 3 and not values["traffic"]):
+            if role == 3 and not values["traffic"]:
+                no_traffic += 1
+            if (not market and role != 1) or not lang or (role == 3 and not values["traffic"]):
                 pending.add(host)
         count += 1
     if unknown:
-        warnings.append("国家库或页面语言待核")
+        warnings.append("请打开企业官网核对主语言" if role == 1 else "国家库或页面语言待核，请对照导出设置和实际内容。")
     if bad:
         warnings.append(f"{bad} 行缺字段或格式异常")
     if mismatched:
         warnings.append(f"{mismatched} 行市场或语言不符，已排除")
     if role == 3 and fields["traffic"] < 0:
         warnings.append("缺整页流量列，按未知处理")
+    elif no_traffic:
+        warnings.append(f"{no_traffic} 行缺整页流量，按未知处理")
     if not count:
         warnings.append("无可用行，零结果需导出或截图证明")
     return count, peers, warnings, pending
+
+
+def compatible(first: str, second: str) -> bool:
+    a, b = (s.lower().replace("_", "-") for s in (first, second))
+    return a == b or (a.split("-")[0] == b.split("-")[0] and ("-" not in a or "-" not in b))
+
+
+def guide(index: int, meta: dict[str, str]) -> str:
+    """Return one action using the actual country, language and registered folder."""
+    market, language = meta["market"], meta["language"]
+    action = (
+        f"第 3 步 · 在 Keyword Magic Tool 选 {market} 库，查 {language} 的本地产品名及别名，逐词导出",
+        f"第 4 步 · 核实主营、目标市场和主语言 {language}，保存可比同行的官网和依据",
+        f"第 5 步 · 查同行在 {market} 库的 Positions（排名），导出原词、自然排名和完整网址",
+        f"第 5 步 · 查同一同行在 {market} 库的 Top Pages（主要页面），导出完整网址、整页词数和自然流量",
+    )[index]
+    return f"{action}。存入 {meta[ROLES[index]]}。"
 
 
 def check(root: Path) -> int:
@@ -251,6 +284,7 @@ def check(root: Path) -> int:
     issues = False
     peer_sets: list[set[str]] = []
     pending_sets: list[set[str]] = []
+    gaps: set[int] = set()
     for i, role in enumerate(ROLES):
         folder = safe(root, Path(meta[role]))
         print(f"{i+1:02d} {role}　{folder.relative_to(root)}")
@@ -274,11 +308,14 @@ def check(root: Path) -> int:
                 issues = True
         if not total:
             print("  待补原表或零结果证据")
+            gaps.add(i)
             issues = True
         peer_sets.append(peers)
         pending_sets.append(pending)
     for site in sorted(peer_sets[1]):
-        missing = [ROLES[i] for i in (2, 3) if not any(x == site or x.endswith("." + site) for x in peer_sets[i])]
+        missing_ids = [i for i in (2, 3) if not any(x == site or x.endswith("." + site) for x in peer_sets[i])]
+        gaps.update(missing_ids)
+        missing = [ROLES[i] for i in missing_ids]
         todo = [ROLES[i] for i in (1, 2, 3) if any(x == site or x.endswith("." + site) for x in pending_sets[i])]
         issues |= bool(missing or todo)
         notes = (["待补 " + "、".join(missing)] if missing else []) + (["待核 " + "、".join(todo)] if todo else [])
@@ -290,6 +327,17 @@ def check(root: Path) -> int:
                 issues = True
     print("有待核或待补项" if issues else "四类原表结构已核")
     print("继续核对种子覆盖、导出日期、同一网址范围、真实页面语言与业务可比性。")
+    if gaps:
+        print("先查已有导出和筛选记录。只补确认缺少的资料，未知数据留空。")
+        for index in sorted(gaps):
+            if index < 2 or peer_sets[1]:
+                print(guide(index, meta))
+        if not peer_sets[1]:
+            print("先确认同行名单，再按域名核对两份报告。")
+    elif issues:
+        print("先核对上面标出的文件、字段和同行。已有可用行可先分析，无需重下整批。")
+    else:
+        print("核实来源后，第 6 步交给 $b2b-seo-site-architecture 按当地搜索意图分组。已有清单时先核变化。")
     return 1 if issues else 0
 
 
